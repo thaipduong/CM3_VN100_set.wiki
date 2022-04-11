@@ -25,9 +25,9 @@ We need four packages in this workspace: ```flea3```, ```imu_vn_100```, ```camer
    ```
    NOTE: Do not include ```cam_imu_sync``` at this stage, you might run into errors with ```rosrun flea3 
     flea3_list_cameras``` later. 
-2. Patch ```flea3``` package by adding the following lines to ```~/cm3_vn100_ws/src/flea3/cfg/Flea3Dyn.cfg````
+2. Patch ```flea3``` package by adding the following lines to ```~/cm3_vn100_ws/src/flea3/cfg/Flea3Dyn.cfg```
    ```
-   # max freerun fps is the max rate the camera can sustain, see ptgrey docs
+   gedit ~/cm3_vn100_ws/src/flea3/cfg/Flea3Dyn.cfg
    gen.add("max_free_fps", double_t, 0,"max freerun fps",  200, 200, 200)
    ```
 3. Build your workspace 
@@ -44,7 +44,11 @@ We need four packages in this workspace: ```flea3```, ```imu_vn_100```, ```camer
    ```
 2. Create an empty file at ```/etc/udev/rules.d/50-usb-scale.rules```
    ```
-   sudo gedit ~/etc/udev/rules.d/50-usb-scale.rules
+   cd ~/cm3_vn100_ws/
+   cd ../../..
+   cd etc/udev/rules.d/
+   sudo touch 50-usb-scale.rules
+   sudo gedit 50-usb-scale.rules
    ```
 3. Add your vendor IDs and product IDs to the .rules file to identify your device: 
    ```
@@ -58,7 +62,9 @@ We need four packages in this workspace: ```flea3```, ```imu_vn_100```, ```camer
    ```
 5. Enlarge USBFS Memory 
    ```
-   sudo gedit ~/sys/module/usbcore/parameters/usbfs_memory_mb
+   cd ../../..
+   cd sys/module/usbcore/parameters/
+   sudo gedit usbfs_memory_mb
    ```
    Then add ```1000``` instead of ```16``` and click save
 6. Get Serial Numbers
@@ -71,7 +77,14 @@ We need to get an older version of ```flea3``` in order to perform this step. Th
     source ./devel/setup.bash
     rosrun flea3 flea3_list_cameras
    ```
-7. Test your cameras with: 
+   NOTE: Delete ```build``` and ```devel``` files if you run into an error with ```catkin build``` 
+7. Update the repository and test your cameras with: 
+   ```
+   cd src/flea3/
+   git checkout master
+   cd ../..
+   catkin build 
+   ```
    ``` 
    roslaunch flea3 single_node.launch device:=17370961
    roslaunch flea3 stereo_node.launch left:=17370961 right:=19462927
@@ -90,7 +103,9 @@ To give full permission to your IMU USB port, do as follows
    ```
    NOTE: You need to run this every time
 
-9. Test 
+9. Need the ```cam_imu_sync package``` for synchronization 
+
+10. Test 
    In terminal 1, run
    ```
    cd ~/cm3_vn100_ws
