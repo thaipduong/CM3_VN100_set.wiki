@@ -67,8 +67,7 @@ We need four packages in this workspace: ```flea3```, ```imu_vn_100```, ```camer
    sudo gedit usbfs_memory_mb
    ```
    Then add ```1000``` instead of ```16``` and click save
-6. Get Serial Numbers
-We need to get an older version of ```flea3``` in order to perform this step. Therefore, we need to do the following
+6. Get serial numbers. We need to get an older version of ```flea3``` in order to perform this step. Therefore, we need to do the following
    ```
     cd ~/cm3_vn100_ws/src/flea3
     git checkout ad663e7c8e24785b1c878002d66f601a52fdc018 
